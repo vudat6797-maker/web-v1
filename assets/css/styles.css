@@ -484,3 +484,5 @@ body.resizing-watchlist{user-select:none;cursor:col-resize}
 .tf-check-item{height:30px;display:flex;align-items:center;gap:6px;padding:0 8px;border:1px solid var(--border);border-radius:7px;background:#0b0f16;color:var(--text);font-size:12px;font-weight:800;cursor:pointer;user-select:none}
 .tf-check-item:hover{border-color:var(--blue);color:#fff}.tf-check-item input{accent-color:#2962ff}.tf-settings-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}.tf-settings-actions .btn{height:30px;font-size:12px}
 @media(max-width:760px){.tf-settings-btn{height:24px !important;font-size:10px !important;padding:0 7px !important}.tf-settings-panel{top:50px;left:8px;right:8px;width:auto}.tf-checklist{grid-template-columns:repeat(3,1fr);gap:6px}.tf-check-item{height:28px;font-size:11px;padding:0 7px}}
+
+.candle-countdown[hidden]{display:none}
