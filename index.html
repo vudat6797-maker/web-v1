@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#131722"/>
   <title>XTB-Springtea | Full Web Chart</title>
   <script src="https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261202_line_colors_ema_countdown_oanda"/>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261202_fixed_ma_colors_no_xau_v2"/>
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg"/>
   <link rel="manifest" href="site.webmanifest"/>
 </head>
@@ -21,11 +21,11 @@
     <div class="status"><span id="wsDot" class="dot"></span><span id="wsStatus">Đang kết nối...</span><span id="clock"></span></div>
   </header>
   <nav class="toolbar">
-    <button id="showGoldChart" class="btn gold-switch" type="button" aria-pressed="false">Au XAU/USD · OANDA</button><div class="legend"><div id="drawingToolsMount" class="drawing-tools-inline"></div><div class="divider drawing-divider"></div>
-      <label class="toggle ma-combo" data-indicator="emaPrice" title="Bật/tắt EMA trên giá, sửa số để đổi chu kỳ"><i class="ema"></i><span id="emaPriceToggleLabel">EMA</span><input id="emaPriceLength" type="number" value="9" min="1" max="1000" step="1" aria-label="Chu kỳ EMA trên giá"/><em>giá</em></label>
-      <label class="toggle ma-combo" data-indicator="emaPrice2" title="Bật/tắt EMA thứ hai trên giá, sửa số để đổi chu kỳ"><i class="ema2"></i><span id="emaPrice2ToggleLabel">EMA 21</span><input id="emaPrice2Length" type="number" value="21" min="1" max="1000" step="1" aria-label="Chu kỳ EMA thứ hai trên giá"/><em>giá</em></label>
-      <label class="toggle ma-combo" data-indicator="wmaPrice" title="Bật/tắt WMA trên giá, sửa số để đổi chu kỳ"><i class="wma"></i><span id="wmaPriceToggleLabel">WMA</span><input id="wmaPriceLength" type="number" value="45" min="1" max="1000" step="1" aria-label="Chu kỳ WMA trên giá"/><em>giá</em></label>
-      <button class="toggle" data-indicator="bollinger"><i class="bb"></i>BB20</button><button id="openLineColorSettings" class="btn" type="button" title="Chỉnh màu từng đường chỉ báo">🎨 Màu đường</button>
+    <div class="legend"><div id="drawingToolsMount" class="drawing-tools-inline"></div><div class="divider drawing-divider"></div>
+      <label class="toggle ma-combo" data-indicator="emaPrice" title="Bật/tắt EMA trên giá, sửa số để đổi chu kỳ"><i class="ema"></i><span id="emaPriceToggleLabel">EMA1</span><input id="emaPriceLength" type="number" value="9" min="1" max="1000" step="1" aria-label="Chu kỳ EMA trên giá"/><em>giá</em></label>
+      <label class="toggle ma-combo" data-indicator="emaPrice2" title="Bật/tắt EMA thứ hai trên giá, sửa số để đổi chu kỳ"><i class="ema2"></i><span id="emaPrice2ToggleLabel">EMA2</span><input id="emaPrice2Length" type="number" value="21" min="1" max="1000" step="1" aria-label="Chu kỳ EMA thứ hai trên giá"/><em>giá</em></label>
+      <label class="toggle ma-combo" data-indicator="wmaPrice" title="Bật/tắt WMA trên giá, sửa số để đổi chu kỳ"><i class="wma"></i><span id="wmaPriceToggleLabel">WMA1</span><input id="wmaPriceLength" type="number" value="45" min="1" max="1000" step="1" aria-label="Chu kỳ WMA trên giá"/><em>giá</em></label>
+      <button class="toggle" data-indicator="bollinger"><i class="bb"></i>BB20</button>
       <button class="toggle active" data-indicator="volume"><i class="vol"></i>Volume</button>
       <button class="toggle active" data-indicator="vwap"><i class="vwap"></i>VWAP</button>
       <select id="vwapAnchor" class="vwap-select"><option value="W">VWAP W</option><option value="M" selected>VWAP M</option><option value="12M">VWAP 12M</option></select>
@@ -38,14 +38,13 @@
     </div>
   </nav>
   <section class="value-strip">
-    <span><span id="emaPriceValueLabel">EMA9</span>: <b id="vEmaPrice" class="ema-text">--</b></span><span><span id="emaPrice2ValueLabel">EMA21</span>: <b id="vEmaPrice2" class="ema2-text">--</b></span><span><span id="wmaPriceValueLabel">WMA45</span>: <b id="vWmaPrice" class="wma-text">--</b></span><span>BB20: <b id="vBbUpper" class="bb-upper-text">--</b> / <b id="vBbMiddle" class="bb-middle-text">--</b> / <b id="vBbLower" class="bb-lower-text">--</b></span><span>Volume: <b id="vVolume" class="vol-text">--</b></span><span>Vol MA20: <b id="vVolumeMa20" class="vol-ma-text">--</b></span><span>VWAP <b id="vVwapAnchor" class="vwap-text">M</b>: <b id="vVwap" class="vwap-text">--</b></span><span class="bl-value-item"><b id="blFastValueLabel" class="baseline-fast-text">BL 50</b>: <b id="vBaselineFast" class="baseline-fast-text">--</b></span><span class="bl-value-item"><b id="blSlowValueLabel" class="baseline-slow-text">BL 200</b>: <b id="vBaselineSlow" class="baseline-slow-text">--</b></span><span>RSI14: <b id="vRsi" class="rsi-text">--</b></span><span>RSI EMA9: <b id="vRsiEma" class="rsi-ema-text">--</b></span><span>RSI WMA45: <b id="vRsiWma" class="rsi-wma-text">--</b></span><span>OHLC: <b id="vOhlc" class="ohlc-text">--</b></span><span>BL trạng thái: <b id="vBlStatus" class="status-text">--</b></span>
+    <span><span id="emaPriceValueLabel">EMA1</span>: <b id="vEmaPrice" class="ema-text">--</b></span><span><span id="emaPrice2ValueLabel">EMA2</span>: <b id="vEmaPrice2" class="ema2-text">--</b></span><span><span id="wmaPriceValueLabel">WMA1</span>: <b id="vWmaPrice" class="wma-text">--</b></span><span>BB20: <b id="vBbUpper" class="bb-upper-text">--</b> / <b id="vBbMiddle" class="bb-middle-text">--</b> / <b id="vBbLower" class="bb-lower-text">--</b></span><span>Volume: <b id="vVolume" class="vol-text">--</b></span><span>Vol MA20: <b id="vVolumeMa20" class="vol-ma-text">--</b></span><span>VWAP <b id="vVwapAnchor" class="vwap-text">M</b>: <b id="vVwap" class="vwap-text">--</b></span><span class="bl-value-item"><b id="blFastValueLabel" class="baseline-fast-text">BL 50</b>: <b id="vBaselineFast" class="baseline-fast-text">--</b></span><span class="bl-value-item"><b id="blSlowValueLabel" class="baseline-slow-text">BL 200</b>: <b id="vBaselineSlow" class="baseline-slow-text">--</b></span><span>RSI14: <b id="vRsi" class="rsi-text">--</b></span><span>RSI EMA9: <b id="vRsiEma" class="rsi-ema-text">--</b></span><span>RSI WMA45: <b id="vRsiWma" class="rsi-wma-text">--</b></span><span>OHLC: <b id="vOhlc" class="ohlc-text">--</b></span><span>BL trạng thái: <b id="vBlStatus" class="status-text">--</b></span>
   </section>
   <div id="workspace" class="workspace watchlist-open">
     <main class="chart-layout">
       <section class="chart-panel"><div id="priceChart"></div><div id="candleCountdown" class="candle-countdown" hidden aria-live="off" title="Thời gian còn lại của nến hiện tại"><b id="countdownPrice">--</b><span id="countdownTime">--:--:--</span></div></section>
       <div id="rsiResizeHandle" class="rsi-resize-handle" title="Kéo để đổi chiều cao RSI"></div>
       <section class="chart-panel"><div id="rsiChart"></div></section>
-      <section id="goldChartPanel" class="gold-chart-panel" aria-label="Biểu đồ vàng XAU/USD từ OANDA"><div class="gold-chart-head"><b>OANDA:XAUUSD · XAU/USD</b><span>Biểu đồ nhúng từ TradingView</span></div><div id="tvGoldWidget" class="tv-gold-widget"></div></section>
     </main>
     <div id="watchlistResizeHandle" class="watchlist-resize-handle" title="Kéo để đổi độ rộng danh sách coin"></div>
     <aside id="watchlistSidebar" class="watchlist-sidebar">
@@ -78,18 +77,6 @@
       <p class="bl-settings-note">Thông số được lưu trên trình duyệt. Công thức JMA giữ theo file Baseline gốc: Length, Phase, Power, Source = Close.</p>
     </div>
   </aside>
-  <aside id="lineColorPanel" class="line-color-panel" aria-label="Màu các đường chỉ báo">
-    <div class="bt-head"><b>Màu từng đường</b><button id="closeLineColorSettings" class="btn" type="button">Đóng</button></div>
-    <div class="line-color-grid">
-      <label>EMA<input type="color" data-line-color="emaPrice"/></label><label>EMA 2<input type="color" data-line-color="emaPrice2"/></label><label>WMA<input type="color" data-line-color="wmaPrice"/></label>
-      <label>BB trên<input type="color" data-line-color="bbUpper"/></label><label>BB giữa<input type="color" data-line-color="bbMiddle"/></label><label>BB dưới<input type="color" data-line-color="bbLower"/></label>
-      <label>VWAP<input type="color" data-line-color="vwap"/></label><label>BL ngắn<input type="color" data-line-color="baselineFast"/></label><label>BL dài<input type="color" data-line-color="baselineSlow"/></label>
-      <label>Volume MA<input type="color" data-line-color="volumeMa20"/></label><label>RSI<input type="color" data-line-color="rsi"/></label><label>RSI EMA<input type="color" data-line-color="rsiEma"/></label><label>RSI WMA<input type="color" data-line-color="rsiWma"/></label>
-      <label>RSI 80<input type="color" data-line-color="rsi80"/></label><label>RSI 70<input type="color" data-line-color="rsi70"/></label><label>RSI 50<input type="color" data-line-color="rsi50"/></label><label>RSI 30<input type="color" data-line-color="rsi30"/></label><label>RSI 20<input type="color" data-line-color="rsi20"/></label>
-      <label>Mở ngày<input type="color" data-line-color="dayOpenGuide"/></label>
-      <p class="line-color-note">Màu được lưu trên trình duyệt. Các nét vẽ riêng có thể đổi màu bằng công cụ “Đổi màu nét”.</p>
-    </div>
-  </aside>
   <aside id="backtestPanel" class="backtest-panel">
     <div class="bt-head"><b>Backtest</b><button id="closeBacktest" class="btn">Đóng</button></div>
     <div class="bt-grid">
@@ -111,7 +98,7 @@
     <div class="bt-table-wrap"><table><thead><tr><th>#</th><th>Thời gian</th><th>Lệnh</th><th>Entry</th><th>Exit</th><th>KQ</th><th>PnL</th><th>Equity</th></tr></thead><tbody id="btTrades"></tbody></table></div>
   </aside>
 </div>
-<script src="assets/js/app.js?v=20261202_line_colors_ema_countdown_oanda"></script>
+<script src="assets/js/app.js?v=20261202_fixed_ma_colors_no_xau_v2"></script>
 
 
 
