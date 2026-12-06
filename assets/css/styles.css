@@ -459,3 +459,15 @@ body.resizing-watchlist{user-select:none;cursor:col-resize}
 .tf-check-item{height:30px;display:flex;align-items:center;gap:6px;padding:0 8px;border:1px solid var(--border);border-radius:7px;background:#0b0f16;color:var(--text);font-size:12px;font-weight:800;cursor:pointer;user-select:none}
 .tf-check-item:hover{border-color:var(--blue);color:#fff}.tf-check-item input{accent-color:#2962ff}.tf-settings-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}.tf-settings-actions .btn{height:30px;font-size:12px}
 @media(max-width:760px){.tf-settings-btn{height:24px !important;font-size:10px !important;padding:0 7px !important}.tf-settings-panel{top:50px;left:8px;right:8px;width:auto}.tf-checklist{grid-template-columns:repeat(3,1fr);gap:6px}.tf-check-item{height:28px;font-size:11px;padding:0 7px}}
+
+/* Floating drawing favorites. Position is constrained and saved by the handle. */
+#priceChart > .drawing-toolbar.floating-drawing-toolbar{position:absolute!important;left:var(--drawing-x,80px)!important;top:var(--drawing-y,70px)!important;right:auto!important;bottom:auto!important;width:max-content!important;min-width:0!important;max-width:calc(100% - 12px)!important;height:42px!important;min-height:42px!important;max-height:42px!important;flex-direction:row!important;align-items:center!important;gap:2px!important;padding:4px!important;background:#20242c!important;border:1px solid #444955!important;border-radius:7px!important;box-shadow:0 3px 12px #0008!important;overflow-x:auto!important;overflow-y:hidden!important;z-index:35!important;touch-action:pan-x}
+#priceChart .floating-drawing-toolbar .draw-tool{flex:0 0 32px!important;width:32px!important;min-width:32px!important;height:32px!important;padding:5px!important;border:0!important;border-radius:3px!important;background:transparent!important;color:#cfd3dc!important}
+#priceChart .floating-drawing-toolbar .draw-tool:hover{background:#373c46!important;color:#fff!important}
+#priceChart .floating-drawing-toolbar .draw-tool.active{background:#343e55!important;color:#82aaff!important;box-shadow:inset 0 0 0 1px #5375b1}
+.floating-drawing-toolbar svg{display:block;width:22px;height:22px;pointer-events:none}
+.drawing-drag-handle{flex:0 0 18px;height:30px;padding:2px;border:0;background:transparent;color:#9197a5;cursor:grab;touch-action:none;border-radius:3px}
+.drawing-drag-handle svg{width:12px;height:24px}.drawing-drag-handle:hover{background:#373c46;color:white}.drawing-drag-handle:focus-visible,.floating-drawing-toolbar .draw-tool:focus-visible{outline:2px solid #537fff;outline-offset:-2px}.floating-drawing-toolbar.is-dragging,.is-dragging .drawing-drag-handle{cursor:grabbing}
+.drawing-bar-divider{height:22px;width:1px;background:#434854;flex:none;margin:0 3px}.drawing-extra{display:flex;gap:2px}.drawing-extra[hidden]{display:none!important}
+#drawingToolsMount:empty,.drawing-divider{display:none!important}
+#priceChart .drawing-hint{left:8px!important;bottom:8px!important;max-width:calc(100% - 24px)!important}
