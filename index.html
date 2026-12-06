@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#131722"/>
   <title>XTB-Springtea | Full Web Chart</title>
   <script src="https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261204_binance_market_ws"/>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261206_api_fallback"/>
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg"/>
   <link rel="manifest" href="site.webmanifest"/>
 </head>
@@ -98,7 +98,7 @@
     <div class="bt-table-wrap"><table><thead><tr><th>#</th><th>Thời gian</th><th>Lệnh</th><th>Entry</th><th>Exit</th><th>KQ</th><th>PnL</th><th>Equity</th></tr></thead><tbody id="btTrades"></tbody></table></div>
   </aside>
 </div>
-<script src="assets/js/app.js?v=20261204_binance_market_ws"></script>
+<script src="assets/js/app.js?v=20261206_api_fallback"></script>
 
 
 
@@ -162,12 +162,11 @@
     const tickerPath = symbol === 'BTCUSDT' ? '/fapi/v1/ticker/price' : '/api/v3/ticker/price';
     const klinesPath = symbol === 'BTCUSDT' ? '/fapi/v1/klines' : '/api/v3/klines';
     const [tickerRes, dailyRes] = await Promise.all([
-      fetch(`${api}${tickerPath}?symbol=${symbol}`),
-      fetch(`${api}${klinesPath}?symbol=${symbol}&interval=1d&limit=1`)
+      fetchBinance(`${tickerPath}?symbol=${symbol}`,symbol),
+      fetchBinance(`${klinesPath}?symbol=${symbol}&interval=1d&limit=1`,symbol)
     ]);
-    if(!tickerRes.ok || !dailyRes.ok) throw new Error('fetch fail ' + symbol);
-    const ticker = await tickerRes.json();
-    const daily = await dailyRes.json();
+    const ticker = tickerRes;
+    const daily = dailyRes;
     const last = Number(ticker.price);
     const open = Array.isArray(daily) && daily[0] ? Number(daily[0][1]) : NaN;
     const pct = open ? ((last - open) / open) * 100 : NaN;
