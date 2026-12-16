@@ -1,0 +1,117 @@
+/* Calm dark palette matched to the supplied TradingView reference. */
+:root {
+  color-scheme: dark;
+  --bg: #131722;
+  --top: #171b26;
+  --border: #2a2e39;
+  --text: #b2b5be;
+  --muted: #9598a1;
+  --blue: #7894c4;
+  --white: #d1d4dc;
+  --gray: #b2b5be;
+  --yellow: #b8ad65;
+  --cyan: #79a8bf;
+  --orange: #c3b661;
+  --red: #d36370;
+  --baseline-fast: #b8ad65;
+  --baseline-slow: #9784ad;
+}
+body { background: var(--bg); color: var(--text); }
+button, input, select { font-family: inherit; }
+.topbar, .toolbar { background: var(--top) !important; }
+.logo, .symbol-title, .price, .watchlist-head b, .watch-col.sym,
+.tf-settings-head b, .metric b { color: #c4c7d0 !important; font-weight: 600 !important; }
+.tf, .btn, .toggle, .vwap-select, .watchlist-toggle,
+.watch-col.chg, .watchlist-header, .watch-col.sym, .tf-check-item,
+.ma-combo span, .ma-combo input, .bt-grid label,
+.bl-settings-grid label { font-weight: 500 !important; }
+.btn, .toggle, .vwap-select, .tf-check-item,
+.watchlist-input, .symbol-input, .bt-grid input, .bt-grid select,
+.bl-settings-grid input, .ma-combo input {
+  color: var(--text) !important;
+  background: #1b1f2a !important;
+  border-color: #303541 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+.toggle { color: #9598a1 !important; background: transparent !important; }
+.toggle.active, .btn.primary, .quick-symbol.active {
+  background: #2a303d !important;
+  border-color: #4a5263 !important;
+  color: #d1d4dc !important;
+  box-shadow: none !important;
+}
+.toggle:hover, .btn:hover, .vwap-select:hover {
+  background: #272c38 !important;
+  color: #d1d4dc !important;
+  border-color: #535c6c !important;
+}
+.tf { color: #a3a6af !important; }
+.tf.active { color: #96add4 !important; background: #2a303d !important; }
+.tf:hover { background: #252a35 !important; color: #d1d4dc !important; }
+.ma-combo input { color: #bec2cc !important; background: #191d27 !important; }
+.ma-combo input:focus, .watchlist-input:focus { border-color: #7894c4 !important; }
+.dot.online { background: #438b78; }
+.green { color: #66a594 !important; }
+.red { color: #c87580 !important; }
+.ema { background: #2d6b3b !important; }
+.ema2 { background: #9b3153 !important; }
+.wma { background: #a39b3e !important; }
+.rsi { background: #d1d4dc !important; }
+.rsi-ema { background: #c3b661 !important; }
+.rsi-wma { background: #d36370 !important; }
+.vwap { background: #bdc2cd !important; }
+.bb { background: #709487 !important; }
+.ema-text { color: #6e9a76 !important; }
+.ema2-text { color: #bd718a !important; }
+.wma-text { color: #b8b16b !important; }
+.rsi-text { color: #d1d4dc !important; }
+.rsi-ema-text { color: #c3b661 !important; }
+.rsi-wma-text { color: #d36370 !important; }
+.vol-ma-text { color: #6686bf !important; }
+.bb-upper-text, .bb-lower-text { color: #709487 !important; }
+.bb-middle-text { color: #b8ad65 !important; }
+.watchlist-sidebar, .watchlist-items, .watch-row {
+  background: #171b26 !important;
+}
+.watchlist-head, .watchlist-add, .watchlist-header, .watchlist-foot {
+  background: #1b1f2a !important;
+}
+.watch-row.active { background: #252c3a !important; box-shadow: inset 2px 0 0 #7894c4; }
+.watch-row-main:hover { background: #232834 !important; }
+.watch-col.last { color: #b2b5be !important; font-variant-numeric: tabular-nums; }
+.watch-col.chg.up { color: #66a594 !important; }
+.watch-col.chg.down { color: #c87580 !important; }
+.watchlist-toggle, .drawing-hint {
+  background: #1e222d !important;
+  border-color: #363c49 !important;
+  color: #b2b5be !important;
+}
+.backtest-panel, .bl-settings-panel, .tf-settings-panel, .capture-menu {
+  background: #1e222d !important;
+  border-color: #363c49 !important;
+  box-shadow: 0 8px 28px #0005 !important;
+}
+.bt-head, .tf-settings-head, th { background: #232733 !important; }
+.metric, .bt-status { background: #191d27 !important; }
+#priceChart > .drawing-toolbar.floating-drawing-toolbar {
+  background: #1e222d !important;
+  border-color: #363c49 !important;
+  box-shadow: 0 3px 10px #0004 !important;
+}
+#priceChart .floating-drawing-toolbar .draw-tool { color: #aeb2bd !important; }
+#priceChart .floating-drawing-toolbar .draw-tool:hover { background: #2a2e39 !important; }
+#priceChart .floating-drawing-toolbar .draw-tool.active {
+  color: #96add4 !important;
+  background: #2b3445 !important;
+  box-shadow: none !important;
+}
+.drawing-drag-handle { color: #787b86; }
+.drawing-bar-divider { background: #363c49; }
+.rsi-resize-handle { background: #171b26; }
+.rsi-resize-handle:hover::after,
+.watchlist-resize-handle:hover::before { background: #7894c4; }
+button:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 1px solid #96add4 !important;
+  outline-offset: 2px;
+}
