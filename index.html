@@ -11,18 +11,8 @@
   <link rel="stylesheet" href="assets/css/tradingview-dark.css?v=20261216_calm_dark"/>
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg"/>
   <link rel="manifest" href="site.webmanifest"/>
-<style>body.oanda-mode .toolbar, body.oanda-mode .value-strip, body.oanda-mode .floating-drawing-toolbar {display:none!important}
-body.oanda-mode .chart-layout {position:relative;display:flex;min-height:300px}
-body.oanda-mode .chart-layout > :not(#oandaChartPanel) {visibility:hidden;position:absolute;pointer-events:none}
-#oandaChartPanel {position:absolute;inset:0;display:flex;flex-direction:column;background:#131722;min-width:0}
-.oanda-note {display:flex;flex-wrap:wrap;gap:6px 16px;padding:7px 10px;font-size:11px;color:#9598a1;border-bottom:1px solid #2a2e39}
-.oanda-note a,.tradingview-widget-copyright a {color:#9598a1;text-decoration:none}
-.oanda-note a:hover {color:#d1d4dc}
-#oandaChartPanel .tradingview-widget-container {flex:1;min-height:0;position:relative;width:100%}
-#oandaChartPanel .tradingview-widget-container__widget {height:calc(100% - 24px);width:100%}
-.tradingview-widget-copyright {height:24px;text-align:center;font-size:11px;padding:4px}
-.watch-provider {display:block;font-size:9px;color:#9598a1;font-weight:400}
-</style>
+
+<link rel="stylesheet" href="assets/css/native-drawing-toolbar.css?v=20261222_native"/>
 </head>
 <body>
 <div class="app">
@@ -111,8 +101,8 @@ body.oanda-mode .chart-layout > :not(#oandaChartPanel) {visibility:hidden;positi
     <div class="bt-table-wrap"><table><thead><tr><th>#</th><th>Thời gian</th><th>Lệnh</th><th>Entry</th><th>Exit</th><th>KQ</th><th>PnL</th><th>Equity</th></tr></thead><tbody id="btTrades"></tbody></table></div>
   </aside>
 </div>
-<script src="assets/js/floating-drawing-toolbar.js?v=20261206_floating_tools"></script>
-<script src="assets/js/app.js?v=20261222_oanda"></script>
+<script src="assets/js/native-drawing-toolbar.js?v=20261222_native"></script>
+<script src="assets/js/app.js?v=20261222_native"></script>
 
 
 
@@ -171,7 +161,7 @@ body.oanda-mode .chart-layout > :not(#oandaChartPanel) {visibility:hidden;positi
     return sign + n.toFixed(2) + '%';
   }
   async function fetchRowData(sym){
-    if(isOandaSymbol(sym))return {symbol:"OANDA:XAUUSD",last:NaN,pct:NaN};
+    if(isOandaSymbol(sym))return getOandaWatchQuote();
     const symbol = cleanSym(sym) + 'USDT';
     const api = symbol === 'BTCUSDT' ? FUTURES_API : SPOT_API;
     const tickerPath = symbol === 'BTCUSDT' ? '/fapi/v1/ticker/price' : '/api/v3/ticker/price';
@@ -226,7 +216,7 @@ body.oanda-mode .chart-layout > :not(#oandaChartPanel) {visibility:hidden;positi
       const chgEl = row.querySelector('.watch-col.chg');
       try{
         const data = await fetchRowData(sym);
-        if(lastEl){ lastEl.textContent = isOandaSymbol(sym) ? "Xem chart" : formatLast(data.last); lastEl.classList.remove('loading'); }
+        if(lastEl){ lastEl.textContent = formatLast(data.last); lastEl.classList.remove('loading'); }
         if(chgEl){ chgEl.textContent = formatPct(data.pct); chgEl.classList.remove('loading','up','down'); chgEl.classList.add(data.pct >= 0 ? 'up' : 'down'); }
       }catch(err){
         if(lastEl){ lastEl.textContent = '--'; lastEl.classList.remove('loading'); }
